@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube 검색 분석기</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>📊 YouTube 검색 & 성과 분석</h1>
+    </header>
+
+    <main>
+        <div class="search-section">
+            <!-- 검색 입력란 -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="검색어를 입력하세요..." />
+                <button id="searchBtn">🔍 검색</button>
+            </div>
+
+            <!-- 필터 섹션 -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="durationFilter">영상 길이</label>
+                    <select id="durationFilter" class="filter-select">
+                        <option value="">전체</option>
+                        <option value="short">60초 이하 (Shorts)</option>
+                        <option value="long">60초 이상</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="uploadDateFilter">업로드 기간</label>
+                    <select id="uploadDateFilter" class="filter-select">
+                        <option value="">전체 기간</option>
+                        <option value="day">최근 1일</option>
+                        <option value="week">최근 1주일</option>
+                        <option value="month">최근 1개월</option>
+                        <option value="year">최근 1년</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sortByFilter">정렬 기준</label>
+                    <select id="sortByFilter" class="filter-select">
+                        <option value="relevance">관련도</option>
+                        <option value="date">업로드 날짜</option>
+                        <option value="viewCount">조회수</option>
+                        <option value="rating">평점</option>
+                    </select>
+                </div>
+                
+                <div class="filter-actions">
+                    <button id="applyFiltersBtn" class="apply-filters-btn">필터 적용</button>
+                    <button id="resetFiltersBtn" class="reset-filters-btn">초기화</button>
+                </div>
+            </div>
+
+            <!-- 검색 결과 정보 표시 -->
+            <div id="searchInfo" class="search-info hidden">
+                <div class="search-stats">
+                    <span id="searchQuery" class="search-query"></span>에 대한 검색 결과
+                    <span class="result-count">총 <span id="searchCount">0</span>개</span>
+                </div>
+                <div class="active-filters" id="activeFilters"></div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>검색 중...</p>
+        </div>
+
+        <div id="results" class="results"></div>
+
+        <!-- 더보기 섹션 -->
+        <div class="load-more-section">
+            <button id="loadMoreBtn" class="load-more-btn hidden">
+                <span class="load-more-text">더 많은 영상 보기</span>
+                <span class="load-more-count">(+20개)</span>
+            </button>
+            
+            
+            
+            <div id="endOfResults" class="end-of-results hidden">
+                <div class="end-icon">🎬</div>
+                <p>모든 검색 결과를 확인했습니다</p>
+                <small>다른 검색어로 더 많은 영상을 찾아보세요</small>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
